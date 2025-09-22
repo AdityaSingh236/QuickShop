@@ -151,6 +151,7 @@ exports.createOrder = async (req, res) => {
     res.status(400).json({ message: 'Error creating order', error: error.message });
   }
 }
+
 exports.updateOrder = async (req, res) => {
   try {
     const updatedorder = await Order.findByIdAndUpdate(req.params.id, req.body, { new: true })
@@ -164,6 +165,7 @@ exports.updateOrder = async (req, res) => {
     res.status(400).json({ message: 'Error updating order', error });
   }
 }   
+
 exports.deleteOrder = async (req, res) => {
   try {
     const deletedorder = await Order.findByIdAndDelete(req.params.id);
@@ -175,6 +177,7 @@ exports.deleteOrder = async (req, res) => {
     res.status(500).json({ message: 'Error deleting order', error });
   }
 }   
+
 exports.getOrderById = async (req, res) => {
   try {
     const order = await Order.findById(req.params.id)

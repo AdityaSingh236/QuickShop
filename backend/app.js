@@ -19,10 +19,7 @@ if (!MONGO_URI) {
 }
 
 // ====== Middleware ======
-app.use(cors({
-  origin: 'http://localhost:5173', // Vite frontend port
-  credentials: true, // agar cookies use kar rahe ho
-}));
+app.use(cors());
 app.use(express.json());
 
 // ====== Routes ======
